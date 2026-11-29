@@ -3,7 +3,7 @@
 **Real-time range and charging orchestration for electric last-mile fleets, streaming on Condense.**
 Built for Configure 2026 (Zeliot × Bosch MPS) · Track: EV battery & charging intelligence + own idea (India-aware charging)
 
-![ci](https://github.com/OWNER/ev-charge-copilot/actions/workflows/ci.yml/badge.svg)
+![ci](https://github.com/SHREE5171/EV_charging_Copilot/actions/workflows/ci.yml/badge.svg)
 
 > All vehicle, charger, tariff and route data in this project is **synthetic**. Nothing controls a real vehicle or charger.
 
