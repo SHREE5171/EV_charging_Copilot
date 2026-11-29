@@ -6,8 +6,8 @@ flowchart LR
     BAT -->|max_vehicle-state| RNG
     VAL -->|max_charger-status| PLN["Charge planner<br/>custom transform"]
     RNG -->|max_vehicle-risk| PLN
-    PLN -->|max_charge-plan| SPL["Split<br/>prebuilt"]
-    SPL -->|max_alerts| GW["Live gateway<br/>custom output, HTTPS"]
+    PLN -->|"max_charge-plan (CRITICAL)"| ALR["Alert router<br/>custom transform"]
+    ALR -->|max_alerts| GW["Live gateway<br/>custom output, HTTPS"]
     PLN -->|max_charge-plan| GW
     PLN -. "max_charge-plan (closed loop)" .-> SIM
     VAL -->|max_dead-letter| GW
