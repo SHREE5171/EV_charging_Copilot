@@ -1,0 +1,71 @@
+:root {
+  --bg: #f4f6f8; --panel: #ffffff; --ink: #111827; --muted: #6b7280; --line: #e5e7eb;
+  --good: #1f9d55; --warn: #e3a008; --bad: #e02424; --accent: #1e40af;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+.app { display: flex; flex-direction: column; height: 100vh; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #0f172a; color: #fff; }
+header .muted { color: #cbd5e1; }
+.brand { display: flex; gap: 10px; align-items: center; }
+.logo { font-size: 26px; }
+h1 { font-size: 18px; margin: 0; }
+h2 { font-size: 13px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: .04em; }
+h2 .muted { text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: 6px; }
+.status { display: flex; gap: 8px; align-items: center; }
+.clock { font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 600; }
+.pill { padding: 3px 10px; border-radius: 999px; font-size: 12px; background: #334155; }
+.pill.live { background: var(--good); }
+.pill.polling { background: var(--warn); }
+.pill.offline, .pill.connecting { background: var(--bad); }
+.pill.heat { background: #ea580c; }
+.strip { display: flex; gap: 18px; align-items: center; padding: 8px 16px; background: var(--panel); border-bottom: 1px solid var(--line); font-size: 13px; flex-wrap: wrap; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.toggle { margin-left: auto; cursor: pointer; }
+main { flex: 1; display: grid; grid-template-columns: 1fr 440px; gap: 12px; padding: 12px; min-height: 0; }
+.left, .right { min-height: 0; }
+.right { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+.map { height: 100%; width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+.kpi { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.kpi-label { font-size: 12px; color: var(--muted); }
+.kpi-row { display: flex; align-items: baseline; gap: 8px; }
+.kpi-val { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kpi-vs { font-size: 12px; color: var(--muted); }
+.row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+button, select { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; }
+button:hover { background: #f1f5f9; }
+button:disabled { opacity: .5; cursor: default; }
+button.danger { border-color: var(--bad); color: var(--bad); }
+button.active { background: #ffedd5; border-color: #ea580c; }
+.feed { flex: 1; min-height: 200px; }
+.feed-item { border-top: 1px solid var(--line); padding: 7px 0; cursor: pointer; }
+.feed-item:first-of-type { border-top: 0; }
+.feed-head { display: flex; gap: 8px; align-items: center; font-size: 13px; margin-bottom: 2px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #e5e7eb; }
+.tag.critical { background: #fde8e8; color: var(--bad); }
+.tag.escalated { background: var(--bad); color: #fff; }
+.tag.rerouted { background: #dbeafe; color: var(--accent); }
+.tag.decision { background: #def7ec; color: var(--good); }
+.driver-headline { font-size: 16px; font-weight: 600; padding: 8px 10px; border-radius: 8px; background: #f1f5f9; margin-bottom: 8px; border-left: 4px solid var(--good); }
+.driver-headline.AT_RISK { border-left-color: var(--warn); }
+.driver-headline.CRITICAL { border-left-color: var(--bad); }
+.driver-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: 13px; }
+.driver-grid div { display: flex; flex-direction: column; }
+.why { margin-top: 8px; }
+footer { padding: 6px 16px; }
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; }
+  .map { height: 55vh; }
+}
+.tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+.tabs button { padding: 4px 10px; font-size: 12px; }
+.tabs button.on { background: #0f172a; color: #fff; border-color: #0f172a; }
+.tag.geofence { background: #ede9fe; color: #6d28d9; }
+.tag.rule { background: #fef3c7; color: #b45309; }
