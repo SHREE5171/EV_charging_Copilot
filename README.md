@@ -1,6 +1,8 @@
 # EV Charge Copilot
 
 **Real-time range and charging orchestration for electric last-mile fleets, streaming on Condense.**
+**Live dashboard:** https://ev-charging-copilot.vercel.app
+
 Built for Configure 2026 (Zeliot × Bosch MPS) · Track: EV battery & charging intelligence + own idea (India-aware charging)
 
 ![ci](https://github.com/SHREE5171/EV_charging_Copilot/actions/workflows/ci.yml/badge.svg)
@@ -32,7 +34,26 @@ The dashboard shows the live map, every decision with its reason, a driver view,
 
 ## Architecture
 
-![architecture](docs/architecture.png)
+```mermaid
+flowchart LR
+  subgraph C["Condense workspace (team prefix max_)"]
+    SIM["Fleet simulator<br/>custom input"] -->|max_raw-events| VAL["Validator<br/>custom transform"]
+    VAL -->|max_telemetry| BAT["Battery state<br/>custom transform"]
+    VAL -->|max_dispatch| RNG["Range check<br/>custom transform"]
+    BAT -->|max_vehicle-state| RNG
+    VAL -->|max_charger-status| PLN["Charge planner<br/>custom transform"]
+    RNG -->|max_vehicle-risk| PLN
+    PLN -->|"max_charge-plan (CRITICAL)"| ALR["Alert router<br/>custom transform"]
+    ALR -->|max_alerts| GW["Live gateway<br/>custom output, HTTPS"]
+    PLN -->|max_charge-plan| GW
+    PLN -. "max_charge-plan (closed loop)" .-> SIM
+    VAL -->|max_dead-letter| GW
+    GW -. max_scenario-cmds .-> SIM
+  end
+  GW <-->|"WebSocket / SSE + POST /scenario"| UI["React dashboard<br/>Vercel"]
+```
+
+Source: [docs/architecture.mmd](docs/architecture.mmd)
 
 Every backend stage runs on **Condense**; only the React dashboard is hosted outside (Vercel).
 
@@ -43,7 +64,7 @@ Every backend stage runs on **Condense**; only the React dashboard is hosted out
 | ev-battery-state | Custom transform | `copilot/battery_state.py` | telemetry | vehicle-state |
 | ev-range-check | Custom transform | `copilot/range_check.py` | vehicle-state, dispatch | vehicle-risk |
 | ev-charge-planner | Custom transform | `copilot/charge_planner.py` | vehicle-risk, charger-status | charge-plan |
-| Split | **Prebuilt** transform | rule `risk == CRITICAL` | charge-plan | alerts |
+| ev-alert-router | Custom transform | `copilot/alert_router.py` (rule `risk == CRITICAL`) | charge-plan | alerts |
 | ev-gateway | Custom **output** connector (Expose HTTPS) | `copilot/gateway.py` | vehicle-state, charger-status, charge-plan, alerts, dead-letter, raw-events (KPI events) | scenario-cmds |
 
 All topics use the `max_` prefix (10 topics, the organiser's cap). Every message is JSON with `schema_v`, an IST timestamp, and is keyed by `vehicle_id` or `charger_id` so each vehicle's events stay ordered. Stages keep their state in memory and rebuild it from the live stream (consumers start at the latest offset), so any stage can be restarted during the demo.
@@ -92,7 +113,7 @@ For each app: **Applications → Create Application → this repo → add ENVs �
 | ev-battery-state | `battery-state` | Custom transform | |
 | ev-range-check | `range-check` | Custom transform | |
 | ev-charge-planner | `charge-planner` | Custom transform | |
-| Split (prebuilt) | | Transform | input `max_charge-plan`, rule `risk == CRITICAL` → `max_alerts` |
+| ev-alert-router | `alert-router` | Custom transform | input `max_charge-plan`, rule `risk == CRITICAL` → `max_alerts` |
 | ev-gateway | `gateway` | Output connector | Expose HTTPS on; listens on `$PORT`; `CORS_ORIGINS`, `SCENARIO_TOKEN` |
 
 Environment variables (names only, see `.env.example`; never commit values):
