@@ -78,7 +78,7 @@ function KpiCard({ label, copilot, baseline, unit = '', better = 'lower', digits
 }
 
 function ImpactPanel({ kpi, finalKpi }) {
-  const hasFinal = finalKpi?.copilot && finalKpi?.baseline
+  const hasFinal = Boolean(finalKpi?.copilot && finalKpi?.baseline)
   const [view, setView] = useState('eval')
   useEffect(() => { if (hasFinal) setView('final') }, [hasFinal])
   let c = {}, b = {}, note = ''
@@ -284,7 +284,7 @@ export default function App() {
           <Feed alerts={snap?.alerts} onPick={setSelected} />
         </div>
       </main>
-      <footer className="muted small">All vehicle, charger and tariff data is synthetic. Pipeline: simulator → validator → battery state → range check → charge planner → Split → gateway, all on Condense.</footer>
+      <footer className="muted small">All vehicle, charger and tariff data is synthetic. Pipeline: simulator → validator → battery state → range check → charge planner → alert router → gateway, all on Condense.</footer>
     </div>
   )
 }
