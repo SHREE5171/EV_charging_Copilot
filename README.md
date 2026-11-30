@@ -151,7 +151,7 @@ Synthetic city around Pune: 2 hubs (3 + 2 chargers at 3.3 kW, grid caps 6.6 kW a
 
 ## Declarations
 
-- **AI tools:** Claude (Anthropic) was used for planning, code generation, tests and documentation, under the team's direction and review. Condense's Vapr assistant was used to answer platform questions.
+- **AI tools:** Claude (Anthropic) was used for code generation, tests and documentation, under the team's direction and review. Condense's Vapr assistant was used to answer platform questions.
 - **Libraries:** confluent-kafka (Apache-2.0), pydantic (MIT), FastAPI (MIT), Uvicorn (BSD-3), React (MIT), Leaflet (BSD-2), react-leaflet (Hippocratic-2.1), Vite (MIT). Map tiles © OpenStreetMap contributors.
 - **Pre-built code:** none for the backend; the frontend uses no template.
 - **Outside help:** Configure 2026 mentors on Discord for platform questions.
